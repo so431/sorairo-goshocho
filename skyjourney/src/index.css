@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root { color-scheme: light dark; -webkit-text-size-adjust: 100%; }
+  html, body, #root { height: 100%; }
+  body {
+    @apply bg-ivory text-ink font-sans antialiased dark:bg-night dark:text-ivory;
+    font-size: 16px;
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  input, select, textarea, button { font: inherit; color: inherit; }
+  input, select, textarea { font-size: 16px; } /* iOSのズーム防止 */
+  .num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+}
+
+@layer components {
+  .card {
+    @apply rounded-3xl bg-white/90 shadow-card ring-1 ring-ivory-3/60 dark:bg-night-2 dark:ring-night-4 dark:shadow-none;
+  }
+  /* 搭乗券風カード：左右の切り欠き */
+  .ticket { position: relative; }
+  .ticket::before, .ticket::after {
+    content: ""; position: absolute; top: var(--notch, 62%); width: 18px; height: 18px; border-radius: 9999px;
+    @apply bg-ivory dark:bg-night;
+  }
+  .ticket::before { left: -9px; }
+  .ticket::after { right: -9px; }
+  .perf { border-top: 2px dashed; @apply border-ivory-3 dark:border-night-4; }
+
+  .btn {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-5 font-bold transition active:scale-[.98] disabled:opacity-40;
+  }
+  .btn-primary { @apply btn bg-shu text-white shadow-[0_3px_0_#8E1D22]; }
+  .btn-gold { @apply btn bg-gold text-night shadow-[0_3px_0_#9C7D43]; }
+  .btn-ghost { @apply btn bg-ivory-2 text-ink dark:bg-night-3 dark:text-ivory; }
+  .btn-line { @apply btn border-2 border-ivory-3 bg-transparent dark:border-night-4; }
+  .btn-danger { @apply btn border-2 border-shu/40 text-shu dark:text-shu-2; }
+
+  .field { @apply flex flex-col gap-1 text-[14px] font-bold text-ink-2 dark:text-ink-3; }
+  .input {
+    @apply min-h-[48px] w-full rounded-2xl border-2 border-ivory-3 bg-white px-3 text-[16px] font-medium text-ink outline-none
+      focus:border-gold dark:border-night-4 dark:bg-night-3 dark:text-ivory;
+  }
+  .chip { @apply inline-flex min-h-[36px] items-center rounded-full px-3 text-[14px] font-bold; }
+  .chip-btn { @apply chip min-h-[44px] border-2 border-ivory-3 bg-white px-4 dark:border-night-4 dark:bg-night-3; }
+  .chip-btn[aria-pressed="true"] { @apply border-shu bg-shu text-white; }
+  .label-sm { @apply text-[14px] font-bold text-ink-2 dark:text-ink-3; }
+  .unverified { @apply chip min-h-[24px] bg-amber-100 px-2 text-[14px] text-amber-800 dark:bg-amber-900/50 dark:text-amber-200; }
+}
+
+@keyframes sheet-up { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes drift { from { transform: translateX(0); } to { transform: translateX(-24px); } }
+.anim-sheet { animation: sheet-up .28s cubic-bezier(.2, .9, .3, 1); }
+.anim-fade { animation: fade-in .2s ease-out; }
+.anim-float { animation: float 4s ease-in-out infinite; }
+.anim-drift { animation: drift 9s ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) {
+  .anim-sheet, .anim-fade, .anim-float, .anim-drift { animation: none !important; }
+  * { transition-duration: .01ms !important; }
+}
