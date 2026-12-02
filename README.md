@@ -45,3 +45,15 @@ icons/                アプリアイコン（SVG元データとPNG）
   「空港データを直す」から JAL就航・離島フラグを修正し、「確認済み」にできます。
 - IATAコードのない飛行場（調布・新島・神津島）は ICAO コードで表示しています。
 - スタンプの図案はすべてオリジナルです。航空会社のロゴ・商標は使っていません。
+
+---
+
+## おまけ：PRISM DROP（`battle-royale/`）
+
+iPhone Safari 向けの 3D バトルロイヤル・プロトタイプ（Three.js / 完全オリジナル）。
+ルートの PWA とは別スコープの独立 PWA です。
+
+- 公開URL：`https://<user>.github.io/sorairo-goshocho/battle-royale/`
+- 横画面専用・タッチ操作（左：スティック／右：スワイプ視点／右下：射撃・ジャンプ・壁床坂・ツルハシ）
+- `battle-royale/vendor/three.module.min.js` を同梱しているので、CDN なし・オフラインで起動
+- 更新を配信するときは `battle-royale/sw.js` の `VERSION` を上げる

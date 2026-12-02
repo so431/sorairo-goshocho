@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a1170"/><stop offset="1" stop-color="#ff4fa3"/>
+    </linearGradient>
+    <linearGradient id="pr" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22e4ff"/><stop offset=".5" stop-color="#b388ff"/><stop offset="1" stop-color="#ffd740"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <ellipse cx="256" cy="402" rx="170" ry="42" fill="#3cc7f5"/>
+  <ellipse cx="256" cy="392" rx="128" ry="28" fill="#6cc25a"/>
+  <polygon points="214,388 236,330 258,388" fill="#2e7d32"/>
+  <polygon points="276,388 296,340 316,388" fill="#9ccc65"/>
+  <path d="M136 196 Q256 96 376 196 Z" fill="url(#pr)"/>
+  <line x1="150" y1="196" x2="248" y2="300" stroke="#fff" stroke-width="7"/>
+  <line x1="362" y1="196" x2="264" y2="300" stroke="#fff" stroke-width="7"/>
+  <polygon points="256,270 286,320 256,370 226,320" fill="#fff"/>
+  <polygon points="256,270 286,320 256,320" fill="#ffd740"/>
+</svg>
